@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Area names, per-area flood figures and the risk thresholds live only in `src/lib/flood-data.ts`; pages and the result card read from it. Why: one place to swap demo figures for real data.
+- The report and check pages share `ResultCard` and the `useAnalysis` hook (form, loading, result). Why: the result must look the same from both pages.
+- Risk colours come from the `risk-high`, `risk-medium` and `risk-low` tokens in `src/styles.css`, never hard-coded colour classes. Why: one definition of red, yellow and green.
+- Flood results are demo figures with a timed loading step; no photo is analysed or stored and there is no backend. Why: the brief asked for demo data.

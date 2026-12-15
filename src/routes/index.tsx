@@ -1,23 +1,73 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Camera, CloudRain, History, MessageCircle } from "lucide-react";
+
+import { bigButton, bigButtonOutline } from "@/components/form-styles";
+
+const title = "DrainGuard AI | Know Your Flood Risk Before It Rains";
+const description =
+  "Flood risk for Calabar, Nigeria. Report a blocked drainage or check your area before the rain comes.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const sources = [
+  { icon: Camera, label: "Drainage photos" },
+  { icon: CloudRain, label: "Rainfall data" },
+  { icon: History, label: "Past flood history" },
+  { icon: MessageCircle, label: "Social media posts" },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="mx-auto max-w-3xl px-4">
+      <section className="py-12 text-center sm:py-20">
+        <p className="inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-bold text-primary">
+          Calabar, Nigeria
+        </p>
+        <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-6xl">
+          Know Your Flood Risk <span className="text-primary">Before It Rains</span>
+        </h1>
+        <div className="mx-auto mt-8 grid max-w-md gap-3">
+          <Link to="/report" className={bigButton}>
+            Report Blocked Drainage
+          </Link>
+          <Link to="/check" className={bigButtonOutline}>
+            Check Flood Risk In My Area
+          </Link>
+        </div>
+      </section>
+
+      <section className="mb-12 rounded-2xl bg-secondary p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-bold text-foreground">How it works</h2>
+        <p className="mt-2 text-lg text-muted-foreground">
+          We predict floods using drainage photos, rainfall data, past flood history, and social
+          media posts.
+        </p>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {sources.map(({ icon: Icon, label }) => (
+            <li
+              key={label}
+              className="flex flex-col items-center gap-2 rounded-xl bg-background p-4 text-center"
+            >
+              <Icon className="size-7 text-primary" aria-hidden="true" />
+              <span className="text-sm font-semibold text-foreground">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

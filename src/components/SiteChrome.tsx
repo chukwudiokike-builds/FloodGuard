@@ -1,0 +1,42 @@
+import { Link } from "@tanstack/react-router";
+
+import { Logo } from "./Logo";
+
+const navLink =
+  "flex-1 rounded-lg px-2 py-2.5 text-center text-sm font-semibold text-primary-foreground/85 transition-colors hover:bg-primary-foreground/15 sm:flex-none sm:px-4";
+const navActive = { className: "bg-primary-foreground/20 text-primary-foreground" };
+
+export function SiteHeader() {
+  return (
+    <header className="bg-primary text-primary-foreground">
+      <div className="mx-auto flex max-w-3xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <Link to="/" className="flex items-center gap-2.5">
+          <Logo className="size-9 shrink-0" />
+          <span className="font-display text-xl font-bold tracking-tight">DrainGuard AI</span>
+        </Link>
+        <nav aria-label="Main menu" className="flex gap-1">
+          <Link to="/" className={navLink} activeProps={navActive} activeOptions={{ exact: true }}>
+            Home
+          </Link>
+          <Link to="/report" className={navLink} activeProps={navActive}>
+            Report Drainage
+          </Link>
+          <Link to="/check" className={navLink} activeProps={navActive}>
+            Check Flood Risk
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-secondary">
+      <p className="mx-auto max-w-3xl px-4 py-6 text-center text-sm text-muted-foreground">
+        Built with Lovable (No-Code) + Gemini AI. AI tools disclosed. For Calabar Build Hackathon
+        2026.
+      </p>
+    </footer>
+  );
+}
