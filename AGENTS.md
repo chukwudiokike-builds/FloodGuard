@@ -35,3 +35,6 @@ use the editor.
 - The report and check pages share `ResultCard` and the `useAnalysis` hook (form, loading, result). Why: the result must look the same from both pages.
 - Risk colours come from the `risk-high`, `risk-medium` and `risk-low` tokens in `src/styles.css`, never hard-coded colour classes. Why: one definition of red, yellow and green.
 - Flood results are demo figures with a timed loading step; no photo is analysed or stored and there is no backend. Why: the brief asked for demo data.
+- The demo reports, city totals, demo user, watched areas and alerts for the two dashboards live in `src/lib/demo-reports.ts`; each report names an area and takes its flood figures from `AREA_DATA`. Why: figures stay in one place and never disagree between pages.
+- Both dashboards build their badges, stat boxes and report photos from `src/components/dashboard-parts.tsx`. Why: risk and status look the same everywhere.
+- Dashboard actions (mark as cleared, send alert, edit profile, watch an area) only change what is on screen; nothing is saved or sent. Why: demo with no backend.
