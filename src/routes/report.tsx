@@ -3,13 +3,14 @@ import { Camera, ImageUp } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 
 import { AnalysisLoading } from "@/components/AnalysisLoading";
-import { AreaSelect } from "@/components/AreaSelect";
 import { bigButton, bigButtonOutline, fieldInput, fieldLabel } from "@/components/form-styles";
 import { ResultCard } from "@/components/ResultCard";
+import { RoadPicker } from "@/components/RoadPicker";
 import { useAnalysis } from "@/hooks/use-analysis";
-import { isArea } from "@/lib/flood-data";
+import { useSubmittedReports } from "@/hooks/use-submitted-reports";
+import { cleanRoadName } from "@/lib/flood-data";
 
-const title = "Report a Blocked Drainage | DrainGuard AI";
+const title = "Report a Blocked Drainage | FloodGuard AI";
 const description =
   "Send a photo of a blocked drainage in Calabar and get the flood risk for that area straight away.";
 
@@ -30,16 +31,19 @@ export const Route = createFileRoute("/report")({
 function ReportPage() {
   const hydrated = useHydrated();
   const { stage, start, reset } = useAnalysis();
+  const { addReport } = useSubmittedReports();
   const [area, setArea] = useState("");
   const [description, setDescription] = useState("");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [photoMissing, setPhotoMissing] = useState(false);
   const cameraInput = useRef<HTMLInputElement>(null);
   const uploadInput = useRef<HTMLInputElement>(null);
+  // Photos of sent reports stay alive so the dashboards can show them.
+  const sentPhotos = useRef(new Set<string>());
 
   useEffect(
     () => () => {
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      if (photoUrl && !sentPhotos.current.has(photoUrl)) URL.revokeObjectURL(photoUrl);
     },
     [photoUrl],
   );
@@ -58,7 +62,11 @@ function ReportPage() {
       setPhotoMissing(true);
       return;
     }
-    if (isArea(area)) start(area);
+    const road = cleanRoadName(area);
+    if (!road) return;
+    sentPhotos.current.add(photoUrl);
+    addReport(road, photoUrl);
+    start(road);
   };
 
   const startOver = () => {
@@ -125,7 +133,7 @@ function ReportPage() {
             )}
           </div>
 
-          <AreaSelect value={area} onChange={setArea} />
+          <RoadPicker value={area} onChange={setArea} />
 
           <div>
             <label htmlFor="description" className={fieldLabel}>

@@ -12,7 +12,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
         <Link to="/" className="flex items-center gap-2.5">
           <Logo className="size-9 shrink-0" />
-          <span className="font-display text-xl font-bold tracking-tight">DrainGuard AI</span>
+          <span className="font-display text-xl font-bold tracking-tight">FloodGuard AI</span>
         </Link>
         <nav aria-label="Main menu" className="flex flex-wrap gap-1">
           <Link to="/" className={navLink} activeProps={navActive} activeOptions={{ exact: true }}>
@@ -39,10 +39,12 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-secondary">
-      <p className="mx-auto max-w-3xl px-4 py-6 text-center text-sm text-muted-foreground">
-        Built with Lovable (No-Code) + Gemini AI. AI tools disclosed. For Calabar Build Hackathon
-        2026.
-      </p>
+      <div className="mx-auto max-w-3xl px-4 py-6 text-center text-muted-foreground">
+        <p className="text-sm">
+          FloodGuard 2026 - Built for safer communities. Don't wait for the flood.
+        </p>
+        <p className="mt-1 text-xs">FloodGuard 2026 © All Rights Reserved</p>
+      </div>
     </footer>
   );
 }

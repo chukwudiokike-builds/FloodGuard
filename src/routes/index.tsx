@@ -3,7 +3,7 @@ import { Camera, CloudRain, History, MessageCircle } from "lucide-react";
 
 import { bigButton, bigButtonOutline } from "@/components/form-styles";
 
-const title = "DrainGuard AI | Know Your Flood Risk Before It Rains";
+const title = "FloodGuard AI | Know Your Flood Risk Before It Rains";
 const description =
   "Flood risk for Calabar, Nigeria. Report a blocked drainage or check your area before the rain comes.";
 
@@ -34,10 +34,7 @@ function Index() {
   return (
     <div className="mx-auto max-w-3xl px-4">
       <section className="py-12 text-center sm:py-20">
-        <p className="inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-bold text-primary">
-          Calabar, Nigeria
-        </p>
-        <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-6xl">
+        <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-6xl">
           Know Your Flood Risk <span className="text-primary">Before It Rains</span>
         </h1>
         <div className="mx-auto mt-8 grid max-w-md gap-3">

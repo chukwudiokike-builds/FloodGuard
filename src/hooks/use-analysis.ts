@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import type { Area } from "@/lib/flood-data";
-
-type Stage = { name: "form" } | { name: "loading" } | { name: "result"; area: Area };
+type Stage = { name: "form" } | { name: "loading" } | { name: "result"; area: string };
 
 const ANALYSIS_MS = 2500;
 
@@ -15,7 +13,7 @@ export function useAnalysis() {
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
-  const start = (area: Area) => {
+  const start = (area: string) => {
     setStage({ name: "loading" });
     window.scrollTo({ top: 0 });
     timer.current = setTimeout(() => setStage({ name: "result", area }), ANALYSIS_MS);

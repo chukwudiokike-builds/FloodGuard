@@ -16,6 +16,8 @@ import {
   smallButton,
   smallButtonOutline,
 } from "@/components/form-styles";
+import { RoadPicker } from "@/components/RoadPicker";
+import { useSubmittedReports } from "@/hooks/use-submitted-reports";
 import {
   DEMO_USER,
   initials,
@@ -23,11 +25,11 @@ import {
   MY_REPORTS,
   MY_WATCHED_AREAS,
 } from "@/lib/demo-reports";
-import { AREAS, isArea, type Area } from "@/lib/flood-data";
+import { cleanRoadName, ROADS } from "@/lib/flood-data";
 
-const title = "My Dashboard | DrainGuard AI";
+const title = "My Dashboard | FloodGuard AI";
 const description =
-  "Your DrainGuard AI profile, the drainage reports you sent, the areas you watch and your flood alerts.";
+  "Your FloodGuard AI profile, the drainage reports you sent, the areas you watch and your flood alerts.";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -59,7 +61,15 @@ function DashboardPage() {
   const [adding, setAdding] = useState(false);
   const [newArea, setNewArea] = useState("");
 
-  const unwatched = AREAS.filter((area) => !watched.some((w) => w.area === area));
+  const { reports: submitted, clearedIds } = useSubmittedReports();
+  const myReports = [
+    ...submitted.map((report) =>
+      clearedIds.includes(report.id) ? { ...report, status: "Cleared" as const } : report,
+    ),
+    ...MY_REPORTS,
+  ];
+
+  const unwatched = ROADS.filter((area) => !watched.some((w) => w.area === area));
 
   const saveProfile = (e: FormEvent) => {
     e.preventDefault();
@@ -72,13 +82,16 @@ function DashboardPage() {
 
   const addArea = (e: FormEvent) => {
     e.preventDefault();
-    if (!isArea(newArea)) return;
-    setWatched((list) => [...list, { area: newArea, alertOn: true }]);
+    const road = cleanRoadName(newArea);
+    if (!road) return;
+    setWatched((list) =>
+      list.some((w) => w.area === road) ? list : [...list, { area: road, alertOn: true }],
+    );
     setNewArea("");
     setAdding(false);
   };
 
-  const toggleAlert = (area: Area) =>
+  const toggleAlert = (area: string) =>
     setWatched((list) => list.map((w) => (w.area === area ? { ...w, alertOn: !w.alertOn } : w)));
 
   return (
@@ -178,7 +191,7 @@ function DashboardPage() {
       </section>
 
       <dl className="mt-4 grid grid-cols-3 gap-3">
-        <StatBox label="My Reports" value={MY_REPORTS.length} />
+        <StatBox label="My Reports" value={myReports.length} />
         <StatBox label="Areas I Watch" value={watched.length} />
         <StatBox label="Alerts Received" value={DEMO_USER.alertsReceived} />
       </dl>
@@ -188,14 +201,14 @@ function DashboardPage() {
           My Reports
         </h2>
         <ul className="mt-4 space-y-3">
-          {MY_REPORTS.map((report) => (
+          {myReports.map((report) => (
             <li
               key={report.id}
               className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-xl border border-border bg-card p-4 shadow-card"
             >
               <ReportPhoto src={report.photo} area={report.area} className="size-24" />
               <div className="min-w-0">
-                <h3 className="truncate font-display text-xl font-bold text-foreground">
+                <h3 className="font-display text-xl font-bold wrap-break-word text-foreground">
                   {report.area}
                 </h3>
                 <p className="text-base text-muted-foreground">
@@ -222,7 +235,7 @@ function DashboardPage() {
               className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-card"
             >
               <div className="min-w-0">
-                <h3 className="truncate text-lg font-bold text-foreground">{area}</h3>
+                <h3 className="text-lg font-bold wrap-break-word text-foreground">{area}</h3>
                 <div className="mt-1.5">
                   <RiskBadge area={area} />
                 </div>
@@ -247,25 +260,13 @@ function DashboardPage() {
 
         {adding ? (
           <form onSubmit={addArea} className="mt-4 rounded-xl bg-secondary p-4">
-            <label htmlFor="watch-area" className={fieldLabel}>
-              Area to watch
-            </label>
-            <select
+            <RoadPicker
               id="watch-area"
-              required
+              label="Area to watch"
               value={newArea}
-              onChange={(e) => setNewArea(e.target.value)}
-              className={fieldInput}
-            >
-              <option value="" disabled>
-                Choose an area
-              </option>
-              {unwatched.map((area) => (
-                <option key={area} value={area}>
-                  {area}
-                </option>
-              ))}
-            </select>
+              onChange={setNewArea}
+              roads={unwatched}
+            />
             <div className="mt-3 grid grid-cols-2 gap-3">
               <button type="submit" className={smallButton}>
                 Watch This Area
@@ -282,7 +283,7 @@ function DashboardPage() {
               </button>
             </div>
           </form>
-        ) : unwatched.length > 0 ? (
+        ) : (
           <button
             type="button"
             onClick={() => setAdding(true)}
@@ -291,8 +292,6 @@ function DashboardPage() {
           >
             Add Area to Watch
           </button>
-        ) : (
-          <p className="mt-4 text-base text-muted-foreground">You are watching every area.</p>
         )}
       </section>
 

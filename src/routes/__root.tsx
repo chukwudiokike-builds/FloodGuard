@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { SubmittedReportsProvider } from "../hooks/use-submitted-reports";
 
 function NotFoundComponent() {
   return (
@@ -82,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DrainGuard AI" },
+      { title: "FloodGuard AI" },
       { name: "description", content: "Know your flood risk before it rains. Flood risk checks for Calabar, Nigeria." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "DrainGuard AI" },
+      { property: "og:title", content: "FloodGuard AI" },
       { property: "og:description", content: "Know your flood risk before it rains. Flood risk checks for Calabar, Nigeria." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -131,13 +132,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="flex min-h-screen flex-col bg-background font-sans">
-        <SiteHeader />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <SiteFooter />
-      </div>
+      <SubmittedReportsProvider>
+        <div className="flex min-h-screen flex-col bg-background font-sans">
+          <SiteHeader />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+      </SubmittedReportsProvider>
     </QueryClientProvider>
   );
 }

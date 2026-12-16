@@ -4,24 +4,24 @@ import goldiePhoto from "@/assets/drain-goldie.jpg.asset.json";
 import marianRoadPhoto from "@/assets/drain-marian-road.jpg.asset.json";
 import wattMarketPhoto from "@/assets/drain-watt-market.jpg.asset.json";
 
-import { AREA_DATA, riskLevel, type Area } from "./flood-data";
+import { areaData, riskLevel } from "./flood-data";
 
 export type ReportStatus = "Pending" | "Inspected" | "Cleared";
 
 export interface DrainageReport {
   id: string;
-  area: Area;
+  area: string;
   status: ReportStatus;
-  /** Demo photo of the drainage. */
+  /** Photo of the drainage. */
   photo: string;
 }
 
-/** Reports the authority sees. Flood figures come from AREA_DATA, by area. */
+/** Reports the authority sees. Flood figures come from areaData, by area. */
 export const AUTHORITY_REPORTS: DrainageReport[] = [
-  { id: "r-goldie", area: "Goldie", status: "Cleared", photo: goldiePhoto.url },
+  { id: "r-goldie", area: "Goldie Street", status: "Cleared", photo: goldiePhoto.url },
   { id: "r-8-miles", area: "8 Miles", status: "Inspected", photo: eightMilesPhoto.url },
   { id: "r-marian-road", area: "Marian Road", status: "Pending", photo: marianRoadPhoto.url },
-  { id: "r-atimbo", area: "Atimbo", status: "Pending", photo: atimboPhoto.url },
+  { id: "r-atimbo", area: "Atimbo Road", status: "Pending", photo: atimboPhoto.url },
   { id: "r-watt-market", area: "Watt Market", status: "Pending", photo: wattMarketPhoto.url },
 ];
 
@@ -44,7 +44,7 @@ export function isReportFilter(value: string): value is ReportFilter {
 }
 
 /** Reports that match the filter, highest flood risk first. */
-export function priorityList<T extends { area: Area; status: ReportStatus }>(
+export function priorityList<T extends { area: string; status: ReportStatus }>(
   reports: readonly T[],
   filter: ReportFilter,
 ): T[] {
@@ -52,9 +52,9 @@ export function priorityList<T extends { area: Area; status: ReportStatus }>(
     .filter((report) => {
       if (filter === "all") return true;
       if (filter === "cleared") return report.status === "Cleared";
-      return riskLevel(AREA_DATA[report.area].riskPercent) === filter;
+      return riskLevel(areaData(report.area).riskPercent) === filter;
     })
-    .sort((a, b) => AREA_DATA[b.area].riskPercent - AREA_DATA[a.area].riskPercent);
+    .sort((a, b) => areaData(b.area).riskPercent - areaData(a.area).riskPercent);
 }
 
 export const DEMO_USER = {
@@ -71,14 +71,14 @@ export interface MyReport extends DrainageReport {
 export const MY_REPORTS: MyReport[] = [
   { id: "m-1", area: "Marian Road", date: "Dec 14", status: "Pending", photo: marianRoadPhoto.url },
   { id: "m-2", area: "Watt Market", date: "Dec 13", status: "Inspected", photo: wattMarketPhoto.url },
-  { id: "m-3", area: "Goldie", date: "Dec 12", status: "Cleared", photo: goldiePhoto.url },
+  { id: "m-3", area: "Goldie Street", date: "Dec 12", status: "Cleared", photo: goldiePhoto.url },
 ];
 
-export const MY_WATCHED_AREAS: Area[] = ["Marian Road", "Watt Market"];
+export const MY_WATCHED_AREAS: string[] = ["Marian Road", "Watt Market"];
 
 export const MY_ALERTS = [
   { id: "a-1", text: "Flood Likely in Marian Road tomorrow", when: "10 mins ago" },
-  { id: "a-2", text: "Your report in Goldie has been cleared", when: "2 days ago" },
+  { id: "a-2", text: "Your report in Goldie Street has been cleared", when: "2 days ago" },
 ];
 
 /** Up to two letters for the profile picture, e.g. "Demo User" -> "DU". */

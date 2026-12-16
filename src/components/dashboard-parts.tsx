@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 
-import { AREA_DATA, riskLevel, type Area, type RiskLevel } from "@/lib/flood-data";
+import { areaData, riskLevel, type RiskLevel } from "@/lib/flood-data";
 import type { ReportStatus } from "@/lib/demo-reports";
 
 const riskBadgeClass: Record<RiskLevel, string> = {
@@ -15,8 +15,8 @@ const riskDotClass: Record<RiskLevel, string> = {
 };
 
 /** "92% HIGH" in the risk colour for that area. */
-export function RiskBadge({ area }: { area: Area }) {
-  const percent = AREA_DATA[area].riskPercent;
+export function RiskBadge({ area }: { area: string }) {
+  const percent = areaData(area).riskPercent;
   const level = riskLevel(percent);
   return (
     <span
@@ -74,7 +74,7 @@ export function ReportPhoto({
   className,
 }: {
   src: string;
-  area: Area;
+  area: string;
   className: string;
 }) {
   return (
@@ -94,8 +94,8 @@ function plural(count: number, one: string, many: string) {
 }
 
 /** The four figures behind an area's flood risk, as short labels. */
-export function areaFigures(area: Area) {
-  const d = AREA_DATA[area];
+export function areaFigures(area: string) {
+  const d = areaData(area);
   return {
     blocked: `${d.drainageBlocked}% blocked`,
     rain: `${d.rainfallMm}mm rain`,

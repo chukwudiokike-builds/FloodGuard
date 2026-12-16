@@ -10,6 +10,7 @@ import {
   StatusBadge,
 } from "@/components/dashboard-parts";
 import { bigButton, smallButton } from "@/components/form-styles";
+import { useSubmittedReports } from "@/hooks/use-submitted-reports";
 import {
   AUTHORITY_REPORTS,
   FILTER_LABEL,
@@ -18,8 +19,9 @@ import {
   REPORT_FILTERS,
   REPORT_TOTALS,
 } from "@/lib/demo-reports";
+import { areaData, riskLevel } from "@/lib/flood-data";
 
-const title = "Authority Dashboard | DrainGuard AI";
+const title = "Authority Dashboard | FloodGuard AI";
 const description =
   "For government officials and community leaders in Calabar: see every blocked drainage report and which ones to clear first.";
 
@@ -48,14 +50,15 @@ function AuthorityPage() {
   const hydrated = useHydrated();
   const search = Route.useSearch();
   const filter = search.filter && isReportFilter(search.filter) ? search.filter : "all";
-  const [clearedIds, setClearedIds] = useState<string[]>([]);
+  const { reports: submitted, clearedIds, markCleared } = useSubmittedReports();
   const [alertedAreas, setAlertedAreas] = useState<string[] | null>(null);
 
-  const reports = AUTHORITY_REPORTS.map((report) =>
+  const reports = [...submitted, ...AUTHORITY_REPORTS].map((report) =>
     clearedIds.includes(report.id) ? { ...report, status: "Cleared" as const } : report,
   );
   const rows = priorityList(reports, filter);
-  const markCleared = (id: string) => setClearedIds((ids) => [...ids, id]);
+  const submittedAt = (level: string) =>
+    submitted.filter((r) => riskLevel(areaData(r.area).riskPercent) === level).length;
   const sendAlert = () => setAlertedAreas(priorityList(reports, "high").map((r) => r.area));
 
   return (
@@ -69,10 +72,10 @@ function AuthorityPage() {
       </p>
 
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <StatBox label="Total Reports" value={REPORT_TOTALS.total} className="col-span-2 sm:col-span-1" />
-        <StatBox label="High Risk" value={REPORT_TOTALS.high} risk="high" />
-        <StatBox label="Medium Risk" value={REPORT_TOTALS.medium} risk="medium" />
-        <StatBox label="Low Risk" value={REPORT_TOTALS.low} risk="low" />
+        <StatBox label="Total Reports" value={REPORT_TOTALS.total + submitted.length} className="col-span-2 sm:col-span-1" />
+        <StatBox label="High Risk" value={REPORT_TOTALS.high + submittedAt("high")} risk="high" />
+        <StatBox label="Medium Risk" value={REPORT_TOTALS.medium + submittedAt("medium")} risk="medium" />
+        <StatBox label="Low Risk" value={REPORT_TOTALS.low + submittedAt("low")} risk="low" />
         <StatBox label="Cleared" value={REPORT_TOTALS.cleared + clearedIds.length} />
       </dl>
 
@@ -142,7 +145,7 @@ function AuthorityPage() {
                 <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
                   <ReportPhoto src={report.photo} area={report.area} className="size-20" />
                   <div className="min-w-0">
-                    <h3 className="truncate font-display text-xl font-bold text-foreground">
+                    <h3 className="font-display text-xl font-bold wrap-break-word text-foreground">
                       {report.area}
                     </h3>
                     <div className="mt-1.5 flex flex-wrap gap-2">

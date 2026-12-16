@@ -2,13 +2,13 @@ import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { AnalysisLoading } from "@/components/AnalysisLoading";
-import { AreaSelect } from "@/components/AreaSelect";
 import { bigButton } from "@/components/form-styles";
 import { ResultCard } from "@/components/ResultCard";
+import { RoadPicker } from "@/components/RoadPicker";
 import { useAnalysis } from "@/hooks/use-analysis";
-import { isArea } from "@/lib/flood-data";
+import { cleanRoadName } from "@/lib/flood-data";
 
-const title = "Check Flood Risk In Your Area | DrainGuard AI";
+const title = "Check Flood Risk In Your Area | FloodGuard AI";
 const description =
   "Pick your area in Calabar and see the flood risk from drainage reports, rainfall, past floods and social posts. No photo needed.";
 
@@ -33,7 +33,8 @@ function CheckPage() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (isArea(area)) start(area);
+    const road = cleanRoadName(area);
+    if (road) start(road);
   };
   const startOver = () => {
     setArea("");
@@ -53,7 +54,7 @@ function CheckPage() {
             social posts for your area.
           </p>
           <form onSubmit={onSubmit} className="mt-6 space-y-6">
-            <AreaSelect value={area} onChange={setArea} />
+            <RoadPicker value={area} onChange={setArea} />
             <button type="submit" disabled={!hydrated} className={bigButton}>
               Check My Flood Risk
             </button>

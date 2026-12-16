@@ -3,11 +3,10 @@ import { CloudRain, History, Lightbulb, MessageCircle, Waves } from "lucide-reac
 import type { ComponentType } from "react";
 
 import {
-  AREA_DATA,
+  areaData,
   RISK_HEADLINE,
   rainfallLabel,
   riskLevel,
-  type Area,
   type RiskLevel,
 } from "@/lib/flood-data";
 
@@ -37,8 +36,8 @@ function plural(count: number, one: string, many: string) {
   return count === 1 ? one : many;
 }
 
-function buildReasons(area: Area, fromPhoto: boolean): Reason[] {
-  const d = AREA_DATA[area];
+function buildReasons(area: string, fromPhoto: boolean): Reason[] {
+  const d = areaData(area);
   return [
     {
       icon: Waves,
@@ -82,12 +81,12 @@ export function ResultCard({
   page,
   onReset,
 }: {
-  area: Area;
+  area: string;
   /** The page showing the card: its own button starts over instead of navigating. */
   page: "report" | "check";
   onReset: () => void;
 }) {
-  const data = AREA_DATA[area];
+  const data = areaData(area);
   const level = riskLevel(data.riskPercent);
   const reasons = buildReasons(area, page === "report");
 
@@ -95,7 +94,7 @@ export function ResultCard({
     <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
       <div className={`px-5 py-6 text-center ${bannerClass[level]}`}>
         <p className="text-sm font-semibold uppercase tracking-widest opacity-90">Flood risk for</p>
-        <h2 className="font-display text-2xl font-bold">{area}</h2>
+        <h2 className="font-display text-2xl font-bold wrap-break-word">{area}</h2>
         <p className="mt-3 font-display text-7xl font-extrabold leading-none">
           {data.riskPercent}%
         </p>
