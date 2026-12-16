@@ -2,7 +2,7 @@
 
 > Anticpate the floods
 
-Live Demo: https://lovable.dev/preview/fbS76rLv32oliQY1EOUMp7TvWRiZewgi
+Live Demo: https://lovable.dev/preview/yz11hAbqtimiQCXcn82Hh45CIJ6ZBrR2
 
 **1. What The Project Does**
 
@@ -29,7 +29,7 @@ Example:
 
 **2. How To Run It**
 
-Run The Live Link: https://lovable.dev/preview/fbS76rLv32oliQY1EOUMp7TvWRiZewgi
+Run The Live Link: https://lovable.dev/preview/yz11hAbqtimiQCXcn82Hh45CIJ6ZBrR2
 
 3. **Features Built During The Sprint**
 
