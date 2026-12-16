@@ -59,6 +59,7 @@ Formula: Total Risk = (Blockage x 40%) + (Rainfall x 30%) + (Past Floods x 20%) 
 
 **AI Tools Used**
 We used AI tools for building, coding, and analysis.
+
 AI Tool & What We Used It For
 1. **Lovable AI**: Main app builder. Generated the full React + Vite + Tailwind frontend, all 5 pages, UI design, navigation, and Supabase connection. All prompts and iterations were done in Lovable.
 2. **Google Gemini 2.0 Flash**: Image analysis. Analyses uploaded drainage photos to detect blockage type (plastic, sand, leaves, silt, collapsed) and gives Blockage Score 0-100%. Called via Supabase Edge Function analyse-drainage so API key stays secure.
