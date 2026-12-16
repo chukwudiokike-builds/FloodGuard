@@ -73,3 +73,5 @@ Storage: Supabase Storage
 AI: Google Gemini 2.0 Flash
 Weather: Open-Meteo API (ECMWF Model)
 Builder: Lovable AI
+
+Built by Okike Chukwudi
