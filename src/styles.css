@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -38,6 +39,8 @@
   --color-risk-medium-foreground: var(--risk-medium-foreground);
   --color-risk-low: var(--risk-low);
   --color-risk-low-foreground: var(--risk-low-foreground);
+  --color-authority: var(--authority);
+  --color-authority-foreground: var(--authority-foreground);
   --shadow-card: var(--shadow-card);
   --shadow-button: var(--shadow-button);
   --radius-sm: calc(var(--radius) - 4px);
@@ -90,6 +93,8 @@
   --risk-medium-foreground: oklch(0.25 0.05 80);
   --risk-low: oklch(0.56 0.15 150);
   --risk-low-foreground: oklch(0.99 0 0);
+  --authority: oklch(0.27 0.06 262);
+  --authority-foreground: oklch(0.98 0.005 250);
   --shadow-card: 0 12px 32px -16px color-mix(in oklab, var(--primary) 35%, transparent);
   --shadow-button: 0 8px 20px -8px color-mix(in oklab, var(--primary) 55%, transparent);
   --background: oklch(1 0 0);

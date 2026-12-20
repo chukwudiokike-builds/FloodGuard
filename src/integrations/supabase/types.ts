@@ -14,16 +14,180 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alerts: {
+        Row: {
+          area: string
+          created_at: string
+          id: string
+          message: string
+          sent_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          created_at?: string
+          id?: string
+          message: string
+          sent_by?: string | null
+        }
+        Update: {
+          area?: string
+          created_at?: string
+          id?: string
+          message?: string
+          sent_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alerts_sent_by_fkey"
+            columns: ["sent_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          organization: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string
+          id: string
+          organization?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          organization?: string | null
+        }
+        Relationships: []
+      }
+      reports: {
+        Row: {
+          area: string
+          assigned_team: string | null
+          cleared_at: string | null
+          created_at: string
+          description: string
+          id: string
+          photo_path: string | null
+          sample_photo: string | null
+          status: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          assigned_team?: string | null
+          cleared_at?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          photo_path?: string | null
+          sample_photo?: string | null
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          area?: string
+          assigned_team?: string | null
+          cleared_at?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          photo_path?: string | null
+          sample_photo?: string | null
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      watched_areas: {
+        Row: {
+          alert_on: boolean
+          area: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_on?: boolean
+          area: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Update: {
+          alert_on?: boolean
+          area?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watched_areas_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_authority: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "user" | "authority" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +314,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["user", "authority", "admin"],
+    },
   },
 } as const

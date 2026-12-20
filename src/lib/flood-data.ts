@@ -63,6 +63,17 @@ export const ROADS: readonly string[] = [
 
 export const ROAD_NAME_MAX = 60;
 
+/** Map position (latitude, longitude) of the roads found on OpenStreetMap. Other roads have no pin yet. */
+export const ROAD_LOCATIONS: Record<string, readonly [number, number]> = {
+  "Marian Road": [4.95246, 8.3316],
+  "Murtala Mohammed Highway": [4.97694, 8.33149],
+  "Calabar Road": [4.96545, 8.32629],
+  "Target Road": [4.95274, 8.32231],
+  "MCC Road": [4.98764, 8.33333],
+  "Ekorinim Road": [4.99897, 8.32409],
+  "Mayne Avenue": [4.94818, 8.33042],
+};
+
 export type RiskLevel = "high" | "medium" | "low";
 
 export interface AreaData {
