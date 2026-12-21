@@ -1,7 +1,7 @@
-import { Check } from "lucide-react";
+import { Check, ImageOff } from "lucide-react";
 
 import { areaData, riskLevel, type RiskLevel } from "@/lib/flood-data";
-import type { ReportStatus } from "@/lib/demo-reports";
+import type { ReportStatus } from "@/lib/reports";
 
 const riskBadgeClass: Record<RiskLevel, string> = {
   high: "bg-risk-high text-risk-high-foreground",
@@ -73,10 +73,22 @@ export function ReportPhoto({
   area,
   className,
 }: {
-  src: string;
+  /** Null when the photo could not be loaded. */
+  src: string | null;
   area: string;
   className: string;
 }) {
+  if (!src) {
+    return (
+      <span
+        role="img"
+        aria-label={`No photo for ${area}`}
+        className={`flex shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-muted-foreground ${className}`}
+      >
+        <ImageOff className="size-6" aria-hidden="true" />
+      </span>
+    );
+  }
   return (
     <img
       src={src}

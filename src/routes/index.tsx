@@ -1,7 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { Camera, CloudRain, History, MessageCircle } from "lucide-react";
 
 import { bigButton, bigButtonOutline } from "@/components/form-styles";
+import { isAuthorityRole } from "@/lib/portal-rules";
+import { portalSessionQuery } from "@/lib/portal-session";
 
 const title = "FloodGuard AI | Know Your Flood Risk Before It Rains";
 const description =
@@ -31,6 +34,9 @@ const sources = [
 ];
 
 function Index() {
+  const hydrated = useHydrated();
+  const { data: session } = useQuery({ ...portalSessionQuery, enabled: hydrated });
+
   return (
     <div className="mx-auto max-w-3xl px-4">
       <section className="py-12 text-center sm:py-20">
@@ -38,12 +44,31 @@ function Index() {
           Know Your Flood Risk <span className="text-primary">Before It Rains</span>
         </h1>
         <div className="mx-auto mt-8 grid max-w-md gap-3">
-          <Link to="/report" className={bigButton}>
-            Report Blocked Drainage
-          </Link>
-          <Link to="/check" className={bigButtonOutline}>
-            Check Flood Risk In My Area
-          </Link>
+          {!session && (
+            <>
+              <Link to="/login" className={bigButton}>
+                I am a Resident - Login / Signup
+              </Link>
+              <Link to="/authority/login" className={bigButtonOutline}>
+                I am an Authority - Authority Login
+              </Link>
+            </>
+          )}
+          {session && !isAuthorityRole(session.role) && (
+            <>
+              <Link to="/report" className={bigButton}>
+                Report Blocked Drainage
+              </Link>
+              <Link to="/check-risk" className={bigButtonOutline}>
+                Check Flood Risk In My Area
+              </Link>
+            </>
+          )}
+          {session && isAuthorityRole(session.role) && (
+            <Link to="/authority" className={bigButton}>
+              Go to Authority Dashboard
+            </Link>
+          )}
         </div>
       </section>
 

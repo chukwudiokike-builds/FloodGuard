@@ -151,7 +151,7 @@ export function ResultCard({
               Check Another Area
             </button>
           ) : (
-            <Link to="/check" className={bigButton}>
+            <Link to="/check-risk" className={bigButton}>
               Check Another Area
             </Link>
           )}

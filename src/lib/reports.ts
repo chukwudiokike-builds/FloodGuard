@@ -27,6 +27,8 @@ export interface Report {
   photo: string | null;
   assignedTeam: string | null;
   createdAt: string;
+  /** When an authority marked it as cleared. */
+  clearedAt: string | null;
   /** Who sent it. Only authorities receive this; null for the sample reports. */
   reporter: { name: string; email: string } | null;
 }

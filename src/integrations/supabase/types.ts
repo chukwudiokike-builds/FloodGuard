@@ -47,6 +47,25 @@ export type Database = {
           },
         ]
       }
+      authority_invites: {
+        Row: {
+          created_at: string
+          email: string
+          organization: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          organization?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          organization?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

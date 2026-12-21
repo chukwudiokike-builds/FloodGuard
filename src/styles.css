@@ -177,3 +177,22 @@
     color: var(--color-foreground);
   }
 }
+
+/* Report pins on the authority map, in the risk colours. */
+.map-pin {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 3px solid var(--background);
+  box-shadow: 0 1px 4px oklch(0 0 0 / 45%);
+}
+.map-pin-high {
+  background: var(--risk-high);
+}
+.map-pin-medium {
+  background: var(--risk-medium);
+}
+.map-pin-low {
+  background: var(--risk-low);
+}

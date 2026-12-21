@@ -1,3 +1,5 @@
+import { queryOptions } from "@tanstack/react-query";
+
 import eightMilesPhoto from "@/assets/drain-8-miles.jpg.asset.json";
 import atimboPhoto from "@/assets/drain-atimbo.jpg.asset.json";
 import goldiePhoto from "@/assets/drain-goldie.jpg.asset.json";
@@ -27,6 +29,7 @@ interface ReportRow {
   sample_photo: string | null;
   assigned_team: string | null;
   created_at: string;
+  cleared_at: string | null;
   reporter?: { full_name: string; email: string } | null;
 }
 
@@ -49,6 +52,7 @@ async function toReports(rows: ReportRow[]): Promise<Report[]> {
       : ((row.sample_photo && SAMPLE_PHOTOS[row.sample_photo]) || null),
     assignedTeam: row.assigned_team,
     createdAt: row.created_at,
+    clearedAt: row.cleared_at,
     reporter: row.reporter ? { name: row.reporter.full_name, email: row.reporter.email } : null,
   }));
 }
@@ -56,7 +60,7 @@ async function toReports(rows: ReportRow[]): Promise<Report[]> {
 export async function fetchMyReports(userId: string): Promise<Report[]> {
   const { data, error } = await supabase
     .from("reports")
-    .select("id, area, description, status, photo_path, sample_photo, assigned_team, created_at")
+    .select("id, area, description, status, photo_path, sample_photo, assigned_team, created_at, cleared_at")
     .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .limit(200);
@@ -69,7 +73,7 @@ export async function fetchAllReports(): Promise<Report[]> {
   const { data, error } = await supabase
     .from("reports")
     .select(
-      "id, area, description, status, photo_path, sample_photo, assigned_team, created_at, reporter:profiles(full_name, email)",
+      "id, area, description, status, photo_path, sample_photo, assigned_team, created_at, cleared_at, reporter:profiles(full_name, email)",
     )
     .order("created_at", { ascending: false })
     .limit(500);
@@ -180,3 +184,15 @@ export async function sendAlert(area: string, message: string): Promise<void> {
   const { error } = await supabase.from("alerts").insert({ area, message });
   if (error) throw error;
 }
+
+export const myReportsQuery = (userId: string) =>
+  queryOptions({ queryKey: ["my-reports", userId], queryFn: () => fetchMyReports(userId) });
+export const watchedAreasQuery = (userId: string) =>
+  queryOptions({ queryKey: ["watched-areas", userId], queryFn: () => fetchWatchedAreas(userId) });
+export const alertsQuery = (userId: string) =>
+  queryOptions({ queryKey: ["alerts", userId], queryFn: fetchAlerts });
+export const allReportsQuery = queryOptions({ queryKey: ["all-reports"], queryFn: fetchAllReports });
+export const reportCountsQuery = queryOptions({
+  queryKey: ["report-counts"],
+  queryFn: () => fetchReportCounts(),
+});
