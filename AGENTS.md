@@ -34,7 +34,9 @@ use the editor.
 - Area names, per-area flood figures and the risk thresholds live only in `src/lib/flood-data.ts`; pages and the result card read from it. Why: one place to swap demo figures for real data.
 - The report and check pages share `ResultCard` and the `useAnalysis` hook (form, loading, result). Why: the result must look the same from both pages.
 - Risk colours come from the `risk-high`, `risk-medium` and `risk-low` tokens in `src/styles.css`, never hard-coded colour classes. Why: one definition of red, yellow and green.
-- Flood results are demo figures with a timed loading step; no photo is analysed or stored and there is no backend. Why: the brief asked for demo data.
-- The demo reports, city totals, demo user, watched areas and alerts for the two dashboards live in `src/lib/demo-reports.ts`; each report names an area and takes its flood figures from `AREA_DATA`. Why: figures stay in one place and never disagree between pages.
+- Flood risk figures are demo figures with a timed loading step; no photo is analysed by AI. Why: the brief asked for demo data.
+- Accounts, roles, reports, watched areas and alerts are saved in Lovable Cloud and read through `src/lib/reports-data.ts` and `src/lib/portal-session.ts` with the browser client; row-level security decides who may read or change each row. Why: the database, not the page, is what keeps residents out of authority data.
+- Roles live in `user_roles` only, never on `profiles`; an email in `authority_invites` gets the authority role once confirmed. Why: a role on a profile lets a user promote themselves.
+- Resident pages sit under `src/routes/_resident/`, authority pages under `src/routes/_authority/`; each gate decides with `portalRedirect` in `src/lib/portal-rules.ts`. Why: one tested rule for who goes where.
+- Authority-only UI (report actions, reporter contact, map) lives in `src/components/authority-parts.tsx` and is imported only by `_authority` routes. Why: nothing from the authority side may appear for residents.
 - Both dashboards build their badges, stat boxes and report photos from `src/components/dashboard-parts.tsx`. Why: risk and status look the same everywhere.
-- Dashboard actions (mark as cleared, send alert, edit profile, watch an area) only change what is on screen; nothing is saved or sent. Why: demo with no backend.

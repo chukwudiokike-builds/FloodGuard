@@ -10,11 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthorityRouteRouteImport } from './routes/_authority/route'
+import { Route as ResidentRouteRouteImport } from './routes/_resident/route'
 import { Route as CheckRouteImport } from './routes/check'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
+import { Route as ResidentCheckRiskRouteImport } from './routes/_resident/check-risk'
+import { Route as ResidentDashboardRouteImport } from './routes/_resident/dashboard'
+import { Route as ResidentReportRouteImport } from './routes/_resident/report'
+import { Route as AuthorityLoginRouteImport } from './routes/authority/login'
+import { Route as AuthorityAuthorityIndexRouteImport } from './routes/_authority/authority.index'
+import { Route as AuthorityAuthorityAlertsRouteImport } from './routes/_authority/authority.alerts'
+import { Route as AuthorityAuthorityReportsRouteImport } from './routes/_authority/authority.reports'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorityRouteRoute = AuthorityRouteRouteImport.update({
+  id: '/_authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResidentRouteRoute = ResidentRouteRouteImport.update({
+  id: '/_resident',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckRoute = CheckRouteImport.update({
@@ -22,31 +42,160 @@ const CheckRoute = CheckRouteImport.update({
   path: '/check',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnauthorizedRoute = UnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResidentCheckRiskRoute = ResidentCheckRiskRouteImport.update({
+  id: '/check-risk',
+  path: '/check-risk',
+  getParentRoute: () => ResidentRouteRoute,
+} as any)
+const ResidentDashboardRoute = ResidentDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ResidentRouteRoute,
+} as any)
+const ResidentReportRoute = ResidentReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => ResidentRouteRoute,
+} as any)
+const AuthorityLoginRoute = AuthorityLoginRouteImport.update({
+  id: '/authority/login',
+  path: '/authority/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorityAuthorityIndexRoute = AuthorityAuthorityIndexRouteImport.update({
+  id: '/authority/',
+  path: '/authority/',
+  getParentRoute: () => AuthorityRouteRoute,
+} as any)
+const AuthorityAuthorityAlertsRoute =
+  AuthorityAuthorityAlertsRouteImport.update({
+    id: '/authority/alerts',
+    path: '/authority/alerts',
+    getParentRoute: () => AuthorityRouteRoute,
+  } as any)
+const AuthorityAuthorityReportsRoute =
+  AuthorityAuthorityReportsRouteImport.update({
+    id: '/authority/reports',
+    path: '/authority/reports',
+    getParentRoute: () => AuthorityRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/unauthorized': typeof UnauthorizedRoute
+  '/check-risk': typeof ResidentCheckRiskRoute
+  '/dashboard': typeof ResidentDashboardRoute
+  '/report': typeof ResidentReportRoute
+  '/authority/login': typeof AuthorityLoginRoute
+  '/authority/alerts': typeof AuthorityAuthorityAlertsRoute
+  '/authority/reports': typeof AuthorityAuthorityReportsRoute
+  '/authority/': typeof AuthorityAuthorityIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/unauthorized': typeof UnauthorizedRoute
+  '/check-risk': typeof ResidentCheckRiskRoute
+  '/dashboard': typeof ResidentDashboardRoute
+  '/report': typeof ResidentReportRoute
+  '/authority/login': typeof AuthorityLoginRoute
+  '/authority/alerts': typeof AuthorityAuthorityAlertsRoute
+  '/authority/reports': typeof AuthorityAuthorityReportsRoute
+  '/authority': typeof AuthorityAuthorityIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authority': typeof AuthorityRouteRouteWithChildren
+  '/_resident': typeof ResidentRouteRouteWithChildren
   '/check': typeof CheckRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/unauthorized': typeof UnauthorizedRoute
+  '/_resident/check-risk': typeof ResidentCheckRiskRoute
+  '/_resident/dashboard': typeof ResidentDashboardRoute
+  '/_resident/report': typeof ResidentReportRoute
+  '/authority/login': typeof AuthorityLoginRoute
+  '/_authority/authority/alerts': typeof AuthorityAuthorityAlertsRoute
+  '/_authority/authority/reports': typeof AuthorityAuthorityReportsRoute
+  '/_authority/authority/': typeof AuthorityAuthorityIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/check'
+  fullPaths:
+    | '/'
+    | '/check'
+    | '/login'
+    | '/signup'
+    | '/unauthorized'
+    | '/check-risk'
+    | '/dashboard'
+    | '/report'
+    | '/authority/login'
+    | '/authority/alerts'
+    | '/authority/reports'
+    | '/authority/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/check'
-  id: '__root__' | '/' | '/check'
+  to:
+    | '/'
+    | '/check'
+    | '/login'
+    | '/signup'
+    | '/unauthorized'
+    | '/check-risk'
+    | '/dashboard'
+    | '/report'
+    | '/authority/login'
+    | '/authority/alerts'
+    | '/authority/reports'
+    | '/authority'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authority'
+    | '/_resident'
+    | '/check'
+    | '/login'
+    | '/signup'
+    | '/unauthorized'
+    | '/_resident/check-risk'
+    | '/_resident/dashboard'
+    | '/_resident/report'
+    | '/authority/login'
+    | '/_authority/authority/alerts'
+    | '/_authority/authority/reports'
+    | '/_authority/authority/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthorityRouteRoute: typeof AuthorityRouteRouteWithChildren
+  ResidentRouteRoute: typeof ResidentRouteRouteWithChildren
   CheckRoute: typeof CheckRoute
+  LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
+  UnauthorizedRoute: typeof UnauthorizedRoute
+  AuthorityLoginRoute: typeof AuthorityLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +207,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authority': {
+      id: '/_authority'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthorityRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_resident': {
+      id: '/_resident'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ResidentRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/check': {
       id: '/check'
       path: '/check'
@@ -65,12 +228,120 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unauthorized': {
+      id: '/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof UnauthorizedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_resident/check-risk': {
+      id: '/_resident/check-risk'
+      path: '/check-risk'
+      fullPath: '/check-risk'
+      preLoaderRoute: typeof ResidentCheckRiskRouteImport
+      parentRoute: typeof ResidentRouteRoute
+    }
+    '/_resident/dashboard': {
+      id: '/_resident/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof ResidentDashboardRouteImport
+      parentRoute: typeof ResidentRouteRoute
+    }
+    '/_resident/report': {
+      id: '/_resident/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ResidentReportRouteImport
+      parentRoute: typeof ResidentRouteRoute
+    }
+    '/authority/login': {
+      id: '/authority/login'
+      path: '/authority/login'
+      fullPath: '/authority/login'
+      preLoaderRoute: typeof AuthorityLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authority/authority/': {
+      id: '/_authority/authority/'
+      path: '/authority'
+      fullPath: '/authority/'
+      preLoaderRoute: typeof AuthorityAuthorityIndexRouteImport
+      parentRoute: typeof AuthorityRouteRoute
+    }
+    '/_authority/authority/alerts': {
+      id: '/_authority/authority/alerts'
+      path: '/authority/alerts'
+      fullPath: '/authority/alerts'
+      preLoaderRoute: typeof AuthorityAuthorityAlertsRouteImport
+      parentRoute: typeof AuthorityRouteRoute
+    }
+    '/_authority/authority/reports': {
+      id: '/_authority/authority/reports'
+      path: '/authority/reports'
+      fullPath: '/authority/reports'
+      preLoaderRoute: typeof AuthorityAuthorityReportsRouteImport
+      parentRoute: typeof AuthorityRouteRoute
+    }
   }
 }
 
+interface AuthorityRouteRouteChildren {
+  AuthorityAuthorityAlertsRoute: typeof AuthorityAuthorityAlertsRoute
+  AuthorityAuthorityReportsRoute: typeof AuthorityAuthorityReportsRoute
+  AuthorityAuthorityIndexRoute: typeof AuthorityAuthorityIndexRoute
+}
+
+const AuthorityRouteRouteChildren: AuthorityRouteRouteChildren = {
+  AuthorityAuthorityAlertsRoute: AuthorityAuthorityAlertsRoute,
+  AuthorityAuthorityReportsRoute: AuthorityAuthorityReportsRoute,
+  AuthorityAuthorityIndexRoute: AuthorityAuthorityIndexRoute,
+}
+
+const AuthorityRouteRouteWithChildren = AuthorityRouteRoute._addFileChildren(
+  AuthorityRouteRouteChildren,
+)
+
+interface ResidentRouteRouteChildren {
+  ResidentCheckRiskRoute: typeof ResidentCheckRiskRoute
+  ResidentDashboardRoute: typeof ResidentDashboardRoute
+  ResidentReportRoute: typeof ResidentReportRoute
+}
+
+const ResidentRouteRouteChildren: ResidentRouteRouteChildren = {
+  ResidentCheckRiskRoute: ResidentCheckRiskRoute,
+  ResidentDashboardRoute: ResidentDashboardRoute,
+  ResidentReportRoute: ResidentReportRoute,
+}
+
+const ResidentRouteRouteWithChildren = ResidentRouteRoute._addFileChildren(
+  ResidentRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthorityRouteRoute: AuthorityRouteRouteWithChildren,
+  ResidentRouteRoute: ResidentRouteRouteWithChildren,
   CheckRoute: CheckRoute,
+  LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
+  UnauthorizedRoute: UnauthorizedRoute,
+  AuthorityLoginRoute: AuthorityLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
