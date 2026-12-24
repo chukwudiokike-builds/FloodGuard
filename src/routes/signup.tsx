@@ -3,6 +3,7 @@ import { MailCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { bigButton, fieldInput, fieldLabel } from "@/components/form-styles";
+import { EmailRequestForm } from "@/components/EmailRequestForm";
 import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/page-head";
 import { loginRedirect } from "@/lib/portal-rules";
@@ -70,6 +71,9 @@ function SignupPage() {
         <Link to="/login" className={`${bigButton} mt-6`}>
           Go to Login
         </Link>
+        <div className="mt-6 text-left">
+          <EmailRequestForm kind="confirmation" initialEmail={sentTo} />
+        </div>
       </div>
     );
   }

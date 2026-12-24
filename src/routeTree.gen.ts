@@ -13,7 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthorityRouteRouteImport } from './routes/_authority/route'
 import { Route as ResidentRouteRouteImport } from './routes/_resident/route'
 import { Route as CheckRouteImport } from './routes/check'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ResendConfirmationRouteImport } from './routes/resend-confirmation'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as ResidentCheckRiskRouteImport } from './routes/_resident/check-risk'
@@ -42,9 +45,24 @@ const CheckRoute = CheckRouteImport.update({
   path: '/check',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResendConfirmationRoute = ResendConfirmationRouteImport.update({
+  id: '/resend-confirmation',
+  path: '/resend-confirmation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -98,7 +116,10 @@ const AuthorityAuthorityReportsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/resend-confirmation': typeof ResendConfirmationRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/check-risk': typeof ResidentCheckRiskRoute
@@ -112,7 +133,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/resend-confirmation': typeof ResendConfirmationRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/check-risk': typeof ResidentCheckRiskRoute
@@ -129,7 +153,10 @@ export interface FileRoutesById {
   '/_authority': typeof AuthorityRouteRouteWithChildren
   '/_resident': typeof ResidentRouteRouteWithChildren
   '/check': typeof CheckRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/resend-confirmation': typeof ResendConfirmationRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/_resident/check-risk': typeof ResidentCheckRiskRoute
@@ -145,7 +172,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/check'
+    | '/forgot-password'
     | '/login'
+    | '/resend-confirmation'
+    | '/reset-password'
     | '/signup'
     | '/unauthorized'
     | '/check-risk'
@@ -159,7 +189,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/check'
+    | '/forgot-password'
     | '/login'
+    | '/resend-confirmation'
+    | '/reset-password'
     | '/signup'
     | '/unauthorized'
     | '/check-risk'
@@ -175,7 +208,10 @@ export interface FileRouteTypes {
     | '/_authority'
     | '/_resident'
     | '/check'
+    | '/forgot-password'
     | '/login'
+    | '/resend-confirmation'
+    | '/reset-password'
     | '/signup'
     | '/unauthorized'
     | '/_resident/check-risk'
@@ -192,7 +228,10 @@ export interface RootRouteChildren {
   AuthorityRouteRoute: typeof AuthorityRouteRouteWithChildren
   ResidentRouteRoute: typeof ResidentRouteRouteWithChildren
   CheckRoute: typeof CheckRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  ResendConfirmationRoute: typeof ResendConfirmationRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
   AuthorityLoginRoute: typeof AuthorityLoginRoute
@@ -228,11 +267,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resend-confirmation': {
+      id: '/resend-confirmation'
+      path: '/resend-confirmation'
+      fullPath: '/resend-confirmation'
+      preLoaderRoute: typeof ResendConfirmationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -338,7 +398,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorityRouteRoute: AuthorityRouteRouteWithChildren,
   ResidentRouteRoute: ResidentRouteRouteWithChildren,
   CheckRoute: CheckRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  ResendConfirmationRoute: ResendConfirmationRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   UnauthorizedRoute: UnauthorizedRoute,
   AuthorityLoginRoute: AuthorityLoginRoute,

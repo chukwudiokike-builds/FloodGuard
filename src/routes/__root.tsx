@@ -84,10 +84,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "FloodGuard AI" },
-      { name: "description", content: "Know your flood risk before it rains. Flood risk checks for Calabar, Nigeria." },
+      {
+        name: "description",
+        content: "Know your flood risk before it rains. Flood risk checks for Calabar, Nigeria.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "FloodGuard AI" },
-      { property: "og:description", content: "Know your flood risk before it rains. Flood risk checks for Calabar, Nigeria." },
+      {
+        property: "og:description",
+        content: "Know your flood risk before it rains. Flood risk checks for Calabar, Nigeria.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -133,6 +139,11 @@ function RootComponent() {
   // One listener for the whole app: re-check access and reload data when the account changes.
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        queryClient.setQueryData(["password-recovery"], true);
+        return;
+      }
+      if (event === "SIGNED_OUT") queryClient.removeQueries({ queryKey: ["password-recovery"] });
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();

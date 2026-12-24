@@ -27,6 +27,7 @@ export const Route = createFileRoute("/_resident/check-risk")({
 });
 
 function CheckPage() {
+  const { session } = Route.useRouteContext();
   const hydrated = useHydrated();
   const { stage, start, reset } = useAnalysis();
   const [area, setArea] = useState("");
@@ -70,7 +71,7 @@ function CheckPage() {
 
       {stage.name === "result" && (
         <div className="mt-6">
-          <ResultCard area={stage.area} page="check" onReset={startOver} />
+          <ResultCard area={stage.area} page="check" onReset={startOver} userId={session.userId} />
         </div>
       )}
     </div>

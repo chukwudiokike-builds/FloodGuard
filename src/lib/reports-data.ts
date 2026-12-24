@@ -7,7 +7,13 @@ import marianRoadPhoto from "@/assets/drain-marian-road.jpg.asset.json";
 import wattMarketPhoto from "@/assets/drain-watt-market.jpg.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 
-import { isReportStatus, startOfToday, startOfWeek, type Report, type ReportStatus } from "./reports";
+import {
+  isReportStatus,
+  startOfToday,
+  startOfWeek,
+  type Report,
+  type ReportStatus,
+} from "./reports";
 
 /** Saved reports, watched areas and alerts. The backend decides who may read or change each row. */
 
@@ -49,7 +55,7 @@ async function toReports(rows: ReportRow[]): Promise<Report[]> {
     status: isReportStatus(row.status) ? row.status : "Pending",
     photo: row.photo_path
       ? (links.get(row.photo_path) ?? null)
-      : ((row.sample_photo && SAMPLE_PHOTOS[row.sample_photo]) || null),
+      : (row.sample_photo && SAMPLE_PHOTOS[row.sample_photo]) || null,
     assignedTeam: row.assigned_team,
     createdAt: row.created_at,
     clearedAt: row.cleared_at,
@@ -60,7 +66,9 @@ async function toReports(rows: ReportRow[]): Promise<Report[]> {
 export async function fetchMyReports(userId: string): Promise<Report[]> {
   const { data, error } = await supabase
     .from("reports")
-    .select("id, area, description, status, photo_path, sample_photo, assigned_team, created_at, cleared_at")
+    .select(
+      "id, area, description, status, photo_path, sample_photo, assigned_team, created_at, cleared_at",
+    )
     .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .limit(200);
@@ -157,6 +165,12 @@ export async function setAreaAlert(id: string, alertOn: boolean): Promise<void> 
   if (error) throw error;
 }
 
+export async function removeWatchedArea(id: string): Promise<void> {
+  const { data, error } = await supabase.from("watched_areas").delete().eq("id", id).select("id");
+  if (error) throw error;
+  if (data.length === 0) throw new Error("This watched area could not be removed.");
+}
+
 export interface FloodAlert {
   id: string;
   area: string;
@@ -191,7 +205,10 @@ export const watchedAreasQuery = (userId: string) =>
   queryOptions({ queryKey: ["watched-areas", userId], queryFn: () => fetchWatchedAreas(userId) });
 export const alertsQuery = (userId: string) =>
   queryOptions({ queryKey: ["alerts", userId], queryFn: fetchAlerts });
-export const allReportsQuery = queryOptions({ queryKey: ["all-reports"], queryFn: fetchAllReports });
+export const allReportsQuery = queryOptions({
+  queryKey: ["all-reports"],
+  queryFn: fetchAllReports,
+});
 export const reportCountsQuery = queryOptions({
   queryKey: ["report-counts"],
   queryFn: () => fetchReportCounts(),

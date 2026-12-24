@@ -18,6 +18,7 @@ import { dateAndTime, shortDate } from "@/lib/reports";
 import {
   alertsQuery,
   myReportsQuery,
+  removeWatchedArea,
   setAreaAlert,
   watchArea,
   watchedAreasQuery,
@@ -63,6 +64,7 @@ function DashboardPage() {
     mutationFn: (item: { id: string; alertOn: boolean }) => setAreaAlert(item.id, item.alertOn),
     onSuccess: refreshWatched,
   });
+  const remove = useMutation({ mutationFn: removeWatchedArea, onSuccess: refreshWatched });
 
   const addArea = (e: FormEvent) => {
     e.preventDefault();
@@ -149,24 +151,35 @@ function DashboardPage() {
                   <RiskBadge area={area} />
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => toggle.mutate({ id, alertOn: !alertOn })}
-                disabled={toggle.isPending}
-                aria-pressed={alertOn}
-                className={alertOn ? smallButton : smallButtonOutline}
-              >
-                {alertOn ? (
-                  <Bell className="size-4 shrink-0" aria-hidden="true" />
-                ) : (
-                  <BellOff className="size-4 shrink-0" aria-hidden="true" />
-                )}
-                {alertOn ? "Alert On" : "Alert Off"}
-              </button>
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggle.mutate({ id, alertOn: !alertOn })}
+                  disabled={toggle.isPending || remove.isPending}
+                  aria-pressed={alertOn}
+                  className={alertOn ? smallButton : smallButtonOutline}
+                >
+                  {alertOn ? (
+                    <Bell className="size-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <BellOff className="size-4 shrink-0" aria-hidden="true" />
+                  )}
+                  {alertOn ? "Alert On" : "Alert Off"}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Remove ${area} from watched areas`}
+                  disabled={remove.isPending || toggle.isPending}
+                  onClick={() => remove.mutate(id)}
+                  className={smallButtonOutline}
+                >
+                  Remove Area
+                </button>
+              </div>
             </li>
           ))}
         </ul>
-        {(add.isError || toggle.isError) && (
+        {(add.isError || toggle.isError || remove.isError) && (
           <p role="alert" className="mt-3 text-base font-semibold text-destructive">
             That did not save. Please try again.
           </p>

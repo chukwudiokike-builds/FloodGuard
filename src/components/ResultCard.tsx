@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CloudRain, History, Lightbulb, MessageCircle, Waves } from "lucide-react";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
+import { WatchAreaButton } from "./WatchAreaButton";
 
 import {
   areaData,
@@ -80,11 +81,13 @@ export function ResultCard({
   area,
   page,
   onReset,
+  userId,
 }: {
   area: string;
   /** The page showing the card: its own button starts over instead of navigating. */
   page: "report" | "check";
   onReset: () => void;
+  userId: string;
 }) {
   const data = areaData(area);
   const level = riskLevel(data.riskPercent);
@@ -145,6 +148,9 @@ export function ResultCard({
           <p className="mt-1.5 text-lg font-semibold text-foreground">{data.advice}</p>
         </section>
 
+        <Suspense fallback={<p role="status">Loading watched areas...</p>}>
+          <WatchAreaButton key={area} area={area} userId={userId} />
+        </Suspense>
         <div className="grid gap-3 sm:grid-cols-2">
           {page === "check" ? (
             <button type="button" onClick={onReset} className={bigButton}>

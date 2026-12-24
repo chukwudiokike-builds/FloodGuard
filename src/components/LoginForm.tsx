@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -83,6 +83,10 @@ export function LoginForm({ portal }: { portal: Portal }) {
       <button type="submit" disabled={busy} className={bigButton}>
         {busy ? "Logging in..." : portal === "authority" ? "Authority Login" : "Login"}
       </button>
+      <div className="flex flex-col gap-3 text-base font-bold text-primary underline">
+        <Link to="/forgot-password">Forgot password?</Link>
+        <Link to="/resend-confirmation">Resend confirmation email</Link>
+      </div>
     </form>
   );
 }

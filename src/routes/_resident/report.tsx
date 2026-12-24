@@ -171,7 +171,7 @@ function ReportPage() {
 
       {stage.name === "result" && (
         <div className="mt-6">
-          <ResultCard area={stage.area} page="report" onReset={startOver} />
+          <ResultCard area={stage.area} page="report" onReset={startOver} userId={session.userId} />
         </div>
       )}
     </div>
